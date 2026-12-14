@@ -28,6 +28,7 @@ IBF will not show meaningful information without [forecast data](https://github.
 
 ### What next?
 
+- Run the [GeoServer compatibility smoke test](./tests/geoserver/README.md) when changing its image.
 - Read our [wiki](https://github.com/rodekruis/IBF-system/wiki) for [functional](https://github.com/rodekruis/IBF-system/wiki/Features) and [technical](https://github.com/rodekruis/IBF-system/wiki/Software-architecture) information.
 - Read our [Guides](https://github.com/rodekruis/IBF-system/wiki#guides) to learn how to [add a forecast pipeline](https://github.com/rodekruis/IBF-system/wiki/Create-a-pipeline) and [update data](https://github.com/rodekruis/IBF-system/wiki/Add-static-data).
 - Read our [Contributing](docs/CONTRIBUTING.md) guide to add new features or fix bugs.

@@ -73,7 +73,7 @@ services:
 
   ibf-geoserver:
     container_name: ibf-geoserver
-    image: kartoza/geoserver:2.26.1
+    image: kartoza/geoserver:3.0.2--v2026.12.14@sha256:f9faa55dbc86639f8a7c3a1f001c8f6917bb74ef860ba75c78913bcca04f6722
     environment:
       - GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD}
       - CATALINA_OPTS="-DALLOW_ENV_PARAMETRIZATION=true"
