@@ -25,6 +25,14 @@ trap cleanup EXIT
 
 mkdir -p "$test_dir/raster-files/output/flood_extents"
 cp -R "$root/services/API-service/geoserver-volume/geoserver-layers" "$test_dir/layers"
+sed \
+  -e 's|<entry key="database">[^<]*</entry>|<entry key="database">${DB_DATABASE}</entry>|g' \
+  -e 's|<entry key="host">[^<]*</entry>|<entry key="host">${DB_HOST}</entry>|g' \
+  -e 's|<entry key="port">[^<]*</entry>|<entry key="port">${DB_PORT}</entry>|g' \
+  -e 's|<entry key="user">[^<]*</entry>|<entry key="user">${DB_USERNAME}</entry>|g' \
+  -e 's|<entry key="passwd">[^<]*</entry>|<entry key="passwd">${DB_PASSWORD}</entry>|g' \
+  "$root/services/API-service/geoserver-volume/geoserver-layers/postgis_db/datastore.xml" \
+  > "$test_dir/layers/postgis_db/datastore.xml"
 cat > "$test_dir/geoserver-environment.properties" <<'EOF'
 DB_HOST=ibf-baseline-db
 DB_PORT=5432
