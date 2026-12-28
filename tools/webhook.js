@@ -2,11 +2,6 @@ const http = require("http");
 const child_process = require("child_process");
 const fs = require("fs");
 const exec = child_process.exec;
-var createHandler = require("github-webhook-handler");
-var handler = createHandler({
-    path: "/",
-    secret: process.env.GITHUB_WEBHOOK_SECRET,
-});
 
 const logDirectory = "/var/tmp/";
 let [stdoutStream, stderrStream] = setupLogFiles();
@@ -63,34 +58,52 @@ function deploy(target) {
 //   Webhook Service:
 // ----------------------------------------------------------------------------
 
-http.createServer(function (req, res) {
-    handler(req, res, function (err) {
-        res.statusCode = 404;
-        res.end("no such location");
+async function startWebhook() {
+    const { default: createHandler } = await import("github-webhook-handler");
+    const handler = createHandler({
+        path: "/",
+        secret: process.env.GITHUB_WEBHOOK_SECRET,
     });
-}).listen(process.env.NODE_PORT);
+    handler.on("error", function (err) {
+        console.error("Webhook error:", err.message);
+    });
 
-handler.on("create", function (event) {
-    [stdoutStream, stderrStream] = setupLogFiles();
+    http.createServer(function (req, res) {
+        handler(req, res, function (err) {
+            if (!err) {
+                res.statusCode = 404;
+                res.end("no such location");
+            }
+        });
+    }).listen(process.env.NODE_PORT);
 
-    stdoutStream.write("Event Received: create\n");
-    if (process.env.NODE_ENV === "test" && event.payload.ref_type === "tag") {
-        stdoutStream.write("Event Triggered: create\n");
-        deploy();
-    }
+    handler.on("create", function (event) {
+        [stdoutStream, stderrStream] = setupLogFiles();
+
+        stdoutStream.write("Event Received: create\n");
+        if (process.env.NODE_ENV === "test" && event.payload.ref_type === "tag") {
+            stdoutStream.write("Event Triggered: create\n");
+            deploy();
+        }
+    });
+
+    handler.on("release", function (event) {
+        [stdoutStream, stderrStream] = setupLogFiles();
+
+        stdoutStream.write("Event Received: release\n");
+        if (
+            ["staging", "production"].indexOf(process.env.NODE_ENV) >= 0 &&
+            event.payload.action === "published"
+        ) {
+            stdoutStream.write("Event Triggered: release\n");
+            deploy(event.payload.release.tag_name);
+        }
+    });
+
+    stdoutStream.write(`Listening on port ${process.env.NODE_PORT}...\n`);
+}
+
+startWebhook().catch(function (err) {
+    console.error("Failed to start webhook:", err);
+    process.exitCode = 1;
 });
-
-handler.on("release", function (event) {
-    [stdoutStream, stderrStream] = setupLogFiles();
-
-    stdoutStream.write("Event Received: release\n");
-    if (
-        ["staging", "production"].indexOf(process.env.NODE_ENV) >= 0 &&
-        event.payload.action === "published"
-    ) {
-        stdoutStream.write("Event Triggered: release\n");
-        deploy(event.payload.release.tag_name);
-    }
-});
-
-stdoutStream.write(`Listening on port ${process.env.NODE_PORT}...\n`);
