@@ -17,7 +17,7 @@ db_created=false
 server_created=false
 cleanup() {
   if $server_created; then docker rm -f "$server" >/dev/null || echo "Could not remove $server" >&2; fi
-  if $db_created; then docker rm -f "$db" >/dev/null || echo "Could not remove $db" >&2; fi
+  if $db_created; then docker rm -fv "$db" >/dev/null || echo "Could not remove $db" >&2; fi
   if $network_created; then docker network rm "$network" >/dev/null || echo "Could not remove $network" >&2; fi
   rm -rf "$test_dir"
 }
