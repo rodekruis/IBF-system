@@ -1,3 +1,12 @@
+## [0.337.1](https://github.com/rodekruis/IBF-system/compare/v0.337.0...v0.337.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* update geoserver and webhook handler ([f300e46](https://github.com/rodekruis/IBF-system/commit/f300e469fd542c535675a7de3be9e6fac5d8a75c))
+
+
+
 # [0.337.0](https://github.com/rodekruis/IBF-system/compare/v0.336.1...v0.337.0) (2026-09-18)
 
 
@@ -81,15 +90,6 @@
 ### Features
 
 * hide river gauges layer for ETH flash-floods ([21b2924](https://github.com/rodekruis/IBF-system/commit/21b2924a0ee60e6f87397a076a603f0b4a82da62))
-
-
-
-## [0.333.6](https://github.com/rodekruis/IBF-system/compare/v0.333.4...v0.333.6) (2026-07-06)
-
-
-### Bug Fixes
-
-* version ([4756954](https://github.com/rodekruis/IBF-system/commit/47569543eaf515606ba280dd7be26ad8154f8411))
 
 
 
